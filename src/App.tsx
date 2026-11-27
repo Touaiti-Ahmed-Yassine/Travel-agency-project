@@ -1,38 +1,30 @@
-import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header/Header";
-import Banner from "./components/Banner/Banner";
+import Accueil from "./components/Accueil/Accueil";
 import Destinations from "./components/Destinations/Destinations";
-import Reservation from "./components/Reservation/Reservation";
+import Apropos from "./components/Apropos/Apropos";
 import Contact from "./components/Contact/Contact";
+import Reservation from "./components/Reservation/Reservation";
+import Login from "./components/Login/Login";
 import Footer from "./components/Footer/Footer";
-import Login from "./components/Login/login";
 
 function App() {
-  const [page, setPage] = useState("accueil");
-
   return (
-    <div className="max-w-2xl mx-auto my-6 rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm">
-      <Header page={page} setPage={setPage} />
+    <div>
+      {/* Le Header reste toujours visible */}
+      <Header />
 
-      {page === "accueil" && (
-        <>
-          <Banner />
-          <Destinations />
-          {/* Étape 1 du TD 5 : Afficher Reservation après la section destinations */}
-          <Reservation />
-          <Login/>
-        </>
-      )}
-      {page === "destinations" && (
-        <>
-          <Destinations />
-          <Reservation />
-          <Login/>
-        </>
-      )}
-      {page === "reservation" && <Reservation />}
-      {page === "contact" && <Contact />}
+      {/* Déclaration des routes */}
+      <Routes>
+        <Route path="/" element={<Accueil />} />
+        <Route path="/destinations" element={<Destinations />} />
+        <Route path="/apropos" element={<Apropos />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/reservation" element={<Reservation />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
 
+      {/* Le Footer reste toujours visible */}
       <Footer />
     </div>
   );

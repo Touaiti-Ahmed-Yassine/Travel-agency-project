@@ -1,4 +1,5 @@
 import { useState, FormEvent } from "react";
+import { Link } from "react-router-dom";
 import styles from "./Reservation.module.css";
 
 interface ReservationData {
@@ -224,6 +225,14 @@ function Reservation() {
             🔄 Réinitialiser
           </button>
         </div>
+
+        {/* Lien vers la page de connexion */}
+        <p style={{ textAlign: "center", marginTop: "15px" }}>
+          Déjà inscrit ?{" "}
+          <Link to="/login" style={{ color: "#ffc107", fontWeight: "bold" }}>
+            Se connecter
+          </Link>
+        </p>
       </form>
 
       {/* Étape 6 – Affichage du récapitulatif si reservation existe */}

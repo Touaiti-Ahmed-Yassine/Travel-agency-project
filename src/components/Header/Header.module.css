@@ -28,6 +28,13 @@
   color: #f49f20;
 }
 
+/* Style pour le lien actif (NavLink) */
+.activeLink {
+  color: #ffc107 !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .header {

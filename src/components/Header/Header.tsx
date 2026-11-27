@@ -1,33 +1,61 @@
-type Props = {
-  page: string;
-  setPage: (page: string) => void;
-};
+import { NavLink } from "react-router-dom";
+import styles from "./Header.module.css";
 
-function Header({ page, setPage }: Props) {
-  const lien = (nom: string, label: string) => (
-    <button
-      onClick={() => setPage(nom)}
-      className={`hover:text-orange-400 transition-colors ${
-        page === nom ? "text-orange-400 font-bold underline" : ""
-      }`}
-    >
-      {label}
-    </button>
-  );
-
+function Header() {
   return (
-    <header className="bg-[#17405a] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <h1
-        className="text-xl font-bold cursor-pointer"
-        onClick={() => setPage("accueil")}
-      >
-        ✈️ Travel Agency
+    <header className={styles.header}>
+      <h1>
+        <NavLink to="/" style={{ color: "white", textDecoration: "none" }}>
+          ✈️ Travel Agency
+        </NavLink>
       </h1>
-      <nav className="flex gap-4 text-sm font-medium">
-        {lien("accueil", "Accueil")}
-        {lien("destinations", "Destinations")}
-        {lien("reservation", "Réservation")}
-        {lien("contact", "Contact")}
+
+      <nav className={styles.nav}>
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : ""
+          }
+        >
+          Accueil
+        </NavLink>
+
+        <NavLink
+          to="/destinations"
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : ""
+          }
+        >
+          Destinations
+        </NavLink>
+
+        <NavLink
+          to="/apropos"
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : ""
+          }
+        >
+          À propos
+        </NavLink>
+
+        <NavLink
+          to="/reservation"
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : ""
+          }
+        >
+          Réservation
+        </NavLink>
+
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : ""
+          }
+        >
+          Contact
+        </NavLink>
       </nav>
     </header>
   );
