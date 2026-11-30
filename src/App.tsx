@@ -12,7 +12,7 @@ function App() {
   return (
     <div>
       {/* Le Header reste toujours visible */}
-      <Header />
+      <Header />q
 
       {/* Déclaration des routes */}
       <Routes>
